@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportAnalytics • Maio 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1c;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #22d3ee, #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* TELA INICIAL */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10,15,28,0.75), rgba(10,15,28,0.85)),
+                        url('https://source.unsplash.com/1920x1080/?epic-sports-stadium-night') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #22d3ee, #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-hero {
+            background: linear-gradient(90deg, #22d3ee, #4ade80);
+            color: #0f172a;
+            padding: 18px 55px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* CONTEÚDO */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin: 5rem 0 2.5rem;
+            color: #67e8f9;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: #1e2937;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: #22d3ee;
+            color: #0f172a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #1e2937;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px -12px rgba(34, 211, 238, 0.4);
+        }
+
+        .card-img {
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.8rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        /* MODAL (Pontão) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #1e2937;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-img {
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal h2 {
+            margin-bottom: 1rem;
+            color: #67e8f9;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748b;
+            background: #0a0f1c;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SportAnalytics</div>
+    </header>
+
+    <!-- TELA INICIAL -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SportAnalytics</h1>
+            <p>Análises profissionais • Estatísticas avançadas • Treinos de Fintess • Maio 2026</p>
+            <a href="#analises" class="btn-hero">Explorar Agora</a>
+        </div>
+    </section>
+
+    <div class="container" id="analises">
+        <h2>Últimas Análises e Treinos</h2>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filtrar('todos')">Todos</button>
+            <button class="filter-btn" onclick="filtrar('futebol')">Futebol</button>
+            <button class="filter-btn" onclick="filtrar('basquete')">Basquete</button>
+            <button class="filter-btn" onclick="filtrar('volei')">Vôlei</button>
+        </div>
+
+        <div class="cards" id="cards-container"></div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">×</span>
+            <div class="modal-img" id="modal-img"></div>
+            <div class="modal-body">
+                <h2 id="modal-titulo"></h2>
+                <p id="modal-descricao"></p>
+                <p style="margin-top: 1.5rem; color: #94a3b8;">
+                    Estatísticas avançadas • Análise tática • Treino recomendado • Vídeo de destaque
+                </p>
+                <button onclick="fecharModal()" style="margin-top: 2rem; padding: 12px 40px; background: #22d3ee; color: #0f172a; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 SportAnalytics • Análises Esportivas Profissionais</p>
+    </footer>
+
+    <script>
+        const dados = [
+            {
+                esporte: "futebol",
+                titulo: "Palmeiras 3 × 2 Flamengo",
+                img: "https://source.unsplash.com/900x600/?soccer-match",
+                descricao: "Análise completa do clássico paulista. Posse de bola, finalizações, desempenho individual e os momentos decisivos do jogo."
+            },
+            {
+                esporte: "basquete",
+                titulo: "Lakers 124 × 118 Celtics",
+                img: "https://source.unsplash.com/900x600/?nba-game",
+                descricao: "Duelo épico entre LeBron James e Jayson Tatum. Estatísticas avançadas, destaques e análise tática da partida."
+            },
+            {
+                esporte: "futebol",
+                titulo: "Treino de Fintess Avançado 2026",
+                img: "https://source.unsplash.com/900x600/?soccer-training",
+                descricao: "Exercícios para dominar Elástico, La Croqueta, Roleta e outras fintas usadas pelos melhores jogadores do mundo."
+            },
+            {
+                esporte: "volei",
+                titulo: "Brasil 3 × 1 Polônia",
+                img: "https://source.unsplash.com/900x600/?volleyball",
+                descricao: "Análise detalhada do saque, bloqueio e ataque da seleção brasileira na Liga das Nações."
+            },
+            {
+                esporte: "futebol",
+                titulo: "10 Melhores Fintess de 2026",
+                img: "https://source.unsplash.com/900x600/?football-dribbling",
+                descricao: "As fintas mais eficientes e modernas utilizadas por Vinicius Jr, Mbappé, Neymar e outros craques."
+            }
+        ];
+
+        // Criar cards
+        function criarCards() {
+            const container = document.getElementById('cards-container');
+            container.innerHTML = '';
+
+            dados.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('data-esporte', item.esporte);
+                card.innerHTML = `
+                    <div class="card-img" style="background-image: url('${item.img}');"></div>
+                    <div class="card-content">
+                        <h3>${item.titulo}</h3>
+                        <p>${item.descricao.substring(0, 120)}...</p>
+                    </div>
+                `;
+                card.onclick = () => abrirModal(index);
+                container.appendChild(card);
+            });
+        }
+
+        // Abrir modal (pontão)
+        let modalAtual = null;
+
+        function abrirModal(index) {
+            const item = dados[index];
+            modalAtual = index;
+
+            document.getElementById('modal-img').style.backgroundImage = `url('${item.img}')`;
+            document.getElementById('modal-titulo').textContent = item.titulo;
+            document.getElementById('modal-descricao').textContent = item.descricao;
+
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Filtro
+        function filtrar(tipo) {
+            const cards = document.querySelectorAll('.card');
+            const botoes = document.querySelectorAll('.filter-btn');
+
+            botoes.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            cards.forEach(card => {
+                if (tipo === 'todos') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = card.getAttribute('data-esporte') === tipo ? 'block' : 'none';
+                }
+            });
+        }
+
+        // Fechar modal clicando fora
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) fecharModal();
+        });
+
+        // Iniciar
+        window.onload = criarCards;
+    </script>
+</body>
+</html>
